@@ -313,6 +313,8 @@ pub struct SimPage {
     pub provenance: Vec<(String, String)>,
     pub warnings: Vec<String>,
     pub import_cmd: String,
+    /// The same for a machine without internet access: makes a bundle to import there.
+    pub bundle_cmd: String,
     pub download_url: String,
     pub authors: String,
     pub license: String,
@@ -563,6 +565,7 @@ impl DocsCtx {
             "cli" => "reference/cli.html",
             "sim-format" => "reference/sim-format.html",
             "inputs" | "publishing" => "users/sharing-simulations.html",
+            "offline" => "users/sharing-simulations.html#importing-where-there-is-no-internet-access",
             _ => "",
         };
         format!("{}/{page}", self.cactup_docs)

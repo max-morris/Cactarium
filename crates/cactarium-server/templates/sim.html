@@ -52,6 +52,12 @@
       <p class="small muted">Installs the pinned sources, builds, asks for any inputs, then runs or submits.</p>
       <a class="button" href="{{ download_url }}">Download .sim</a>
       <p class="small muted">Want plain files? <span class="mono">cactup sim unpack</span> writes the .th and .par.</p>
+      <details><summary class="small">No internet access on the cluster?</summary>
+        <div class="stack-sm">
+          {% call m::copy(bundle_cmd) %}{% endcall %}
+          <p class="small muted">Run this on a machine that has it. It writes one <span class="mono">.sim.gz</span> with the sim, its input files and its sources. Copy that to the cluster and give it to <span class="mono">cactup import</span> there. <a href="/docs/sims#offline">More</a></p>
+        </div>
+      </details>
     </section>
     {% if !provenance.is_empty() %}
     <section class="card stack-sm small">
