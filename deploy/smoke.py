@@ -1093,7 +1093,8 @@ s, body, _ = anon.get("/api/v1/entries/max/msrepo-sims")
 check("the entry lists its sims", s == 200 and json.loads(body).get("sims") == ["alpha", "beta"], body[:300])
 page(anon, "/max/msrepo-sims", contains="Sims in this version")
 text = page(anon, "/max/msrepo-sims/1.0.0?sim=beta&tab=pins", contains="max/msrepo@1.0.0")
-check("the sim page names the sim in its import command and links", "cactup import max/msrepo-sims/beta@1.0.0" in text
+check("the sim page names the sim in its import and bundle commands and links", "cactup import max/msrepo-sims/beta@1.0.0" in text
+      and "cactup bundle import max/msrepo-sims/beta@1.0.0" in text
       and "download.sim?sim=beta" in text and re.search(r"sim=beta&(amp|#38);tab=thornlist", text) is not None, text[:0])
 s, body, _ = anon.get("/max/msrepo-sims/1.0.0/download.sim?sim=alpha")
 check("the web download takes ?sim= too", s == 200 and "max/msrepo-sims/alpha@1.0.0" in body, f"{s} {body[:200]}")

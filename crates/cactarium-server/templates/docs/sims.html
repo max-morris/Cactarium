@@ -109,4 +109,12 @@ mag-tov    = "examples/sims/mag-tov.sim"</pre>
 <h2 id="inputs">Inputs</h2>
 <p>An <code>[[input]]</code> declares something that the parfile needs from outside the source tree, reached through a Cactup knob (<code>@KNOB(name)@</code>). On import, Cactup asks for a value, or downloads the input's <code>url</code> and checks its <code>sha256</code>; such a download must be <a href="/docs/review#downloads">approved on Cactarium</a> before the sim is published. An archive input (<code>unpack = true</code>) is downloaded, verified and unpacked, may point the knob at a <code>path</code> inside it, and may apply text fixups. The sim's <em>Inputs</em> tab shows what each input does. The details are in <a href="{{ doc.cactup("inputs") }}">Cactup's docs on inputs</a>.</p>
 <p>A sim published from its repo can also read an input from that repo: <code>repo-file = "data/initial-data.tar.gz"</code> names a file in the repo, which Cactup fetches at the version's commit (the commit pins it, so no <code>sha256</code> is needed); it combines with <code>unpack</code>, <code>path</code> and fixups like a download. Such a file uses <code>.sim</code> format 3. At each tag Cactarium checks that every <code>repo-file</code> is a file in the repo; a tag where one is missing becomes an invalid version, with the reason. An uploaded sim can't carry <code>repo-file</code> inputs, since there is no repo to read from.</p>
+
+<h2 id="offline">Importing without internet access</h2>
+<p>An import downloads the sim's sources and input files. For a cluster that can't reach them, make a <em>bundle</em> on a machine that can, copy it over, and import it there:</p>
+<pre class="code">cactup bundle import max/qc0-demo@1.0.0    # writes qc0-demo-1.0.0.sim.gz
+rsync -P qc0-demo-1.0.0.sim.gz cluster:
+# then, on the cluster:
+cactup import qc0-demo-1.0.0.sim.gz</pre>
+<p>The command for a sim is on its page, under <em>No internet access on the cluster?</em> Cactup makes the bundle, from the same places that an import downloads from; Cactarium serves only the <code>.sim</code>. The import checks every recorded hash and commit as it does for a download, but a bundle can hold input files with no recorded hash: import only bundles made by you or by someone that you trust. The details are in <a href="{{ doc.cactup("offline") }}">Cactup's docs on bundles</a>.</p>
 {% endblock %}

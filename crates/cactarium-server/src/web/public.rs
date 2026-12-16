@@ -985,6 +985,10 @@ async fn sim_page(
         ParfileKind::Par => "",
         ParfileKind::Py => " (Python generator)",
     };
+    let reference = match multi {
+        true => format!("{}/{shown}@{}", entry.slug(), current.label()),
+        false => format!("{}@{}", entry.slug(), current.label()),
+    };
     let repo = repo_manage(state, entry, e.can_manage).await?;
     let mut version_rows: Vec<VersionRow> = versions.iter().map(|v| version_row(entry, v, Some(current.id))).collect();
     for r in &mut version_rows {
@@ -1028,11 +1032,8 @@ async fn sim_page(
         run,
         provenance,
         warnings: index.warnings.into_iter().chain(current_smells(state, current.id).await?).collect(),
-        import_cmd: if multi {
-            format!("cactup import {}/{shown}@{}", entry.slug(), current.label())
-        } else {
-            format!("cactup import {}@{}", entry.slug(), current.label())
-        },
+        import_cmd: format!("cactup import {reference}"),
+        bundle_cmd: format!("cactup bundle import {reference}"),
         download_url: format!("{}/{}/download.sim{}", entry.url(), current.label(), q_sim('?')),
         authors: sim.sim.authors.join(", "),
         license: sim.sim.license.clone().unwrap_or_default(),
