@@ -116,5 +116,5 @@ mag-tov    = "examples/sims/mag-tov.sim"</pre>
 rsync -P qc0-demo-1.0.0.sim.gz cluster:
 # then, on the cluster:
 cactup import qc0-demo-1.0.0.sim.gz</pre>
-<p>The command for a sim is on its page, under <em>No internet access on the cluster?</em> Cactup makes the bundle, from the same places that an import downloads from; Cactarium serves only the <code>.sim</code>. The import checks every recorded hash and commit as it does for a download. The details are in <a href="{{ doc.cactup("offline") }}">Cactup's docs on bundles</a>.</p>
+<p>The command for a sim is on its page, under <em>No internet access on the cluster?</em> Cactup makes the bundle, from the same places that an import downloads from; Cactarium serves only the <code>.sim</code>. The import checks every recorded hash and commit as it does for a download, but a bundle can hold input files with no recorded hash: import only bundles made by you or by someone that you trust. The details are in <a href="{{ doc.cactup("offline") }}">Cactup's docs on bundles</a>.</p>
 {% endblock %}
